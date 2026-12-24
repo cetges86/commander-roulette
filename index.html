@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0a12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Roulette">
+  <title>Commander Roulette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Commander <span>Roulette</span></h1>
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Animation style">
+        <button type="button" data-mode="slot">🎰 Slot</button>
+        <button type="button" data-mode="carousel">🎠 Carousel</button>
+      </div>
+      <label class="toggle" title="Never give both players the same deck">
+        <input type="checkbox" id="opt-nodupe"> No duplicates
+      </label>
+      <button type="button" id="btn-sound" class="icon-btn" title="Toggle sound">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage" class="stage"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Deck Pool</h2>
+        <div class="panel-actions">
+          <button type="button" class="btn ghost small" id="btn-export">Export</button>
+          <label class="btn ghost small">Import<input type="file" id="file-import" accept="application/json" hidden></label>
+          <button type="button" class="btn ghost small" id="btn-reset">Reset to starter list</button>
+        </div>
+      </div>
+
+      <form id="deck-form" class="deck-form" autocomplete="off">
+        <input name="name" placeholder="Deck name (e.g. Dragon Hoard)" maxlength="60">
+        <input name="commander" placeholder="Commander card name *" list="cmd-suggest" required maxlength="120">
+        <input name="partner" placeholder="Partner / background (optional)" list="cmd-suggest" maxlength="120">
+        <input name="theme" placeholder="Theme (e.g. big flying dragons)" maxlength="140">
+        <label class="toggle precon-check" title="Tick if this is a preconstructed deck with no changes"><input type="checkbox" name="precon"> Unchanged precon</label>
+        <div class="form-buttons">
+          <button type="submit" class="btn primary" id="btn-save">Add deck</button>
+          <button type="button" class="btn ghost" id="btn-cancel" hidden>Cancel</button>
+        </div>
+        <datalist id="cmd-suggest"></datalist>
+      </form>
+
+      <div id="filters" class="filters" role="group" aria-label="Filter decks">
+        <span class="filters-label">Filter:</span>
+        <label class="mana-filter" title="White"><input type="checkbox" data-color="W" aria-label="White"></label>
+        <label class="mana-filter" title="Blue"><input type="checkbox" data-color="U" aria-label="Blue"></label>
+        <label class="mana-filter" title="Black"><input type="checkbox" data-color="B" aria-label="Black"></label>
+        <label class="mana-filter" title="Red"><input type="checkbox" data-color="R" aria-label="Red"></label>
+        <label class="mana-filter" title="Green"><input type="checkbox" data-color="G" aria-label="Green"></label>
+        <label class="toggle"><input type="checkbox" id="filter-precon"> Precons only</label>
+        <label class="toggle"><input type="checkbox" id="filter-noprecon"> Hide precons</label>
+        <button type="button" class="link" id="btn-clear-filters" hidden>Clear filters</button>
+        <span id="filter-count" class="filter-count"></span>
+      </div>
+
+      <div id="deck-grid" class="deck-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Recent Matchups</h2>
+        <button type="button" class="btn ghost small" id="btn-clear-history">Clear</button>
+      </div>
+      <ol id="history" class="history"></ol>
+    </section>
+  </main>
+
+  <dialog id="card-view" class="card-view" aria-label="Full card">
+    <button type="button" class="card-view-close" aria-label="Close">✕</button>
+    <div id="card-view-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer class="foot">Card images courtesy of <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>. <span class="kbd-hint">Press <kbd>Space</kbd> to spin.</span></footer>
+
+  <script src="decks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
