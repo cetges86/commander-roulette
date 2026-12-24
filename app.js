@@ -72,7 +72,7 @@
     const f = state.settings.filters;
     if (f.preconOnly && !d.precon) return false;
     if (f.hidePrecons && d.precon) return false;
-    if (f.colors.length && !colorsOf(d).some(c => f.colors.includes(c))) return false; // has any ticked colour
+    if (f.colors.length && !f.colors.every(c => colorsOf(d).includes(c))) return false; // has every ticked colour
     return true;
   };
   const poolFor = pid => state.decks.filter(d => d.pools[pid] && passesFilters(d));
